@@ -192,7 +192,7 @@
     box-sizing: border-box;
 }
 
-.work-entry hr {
+.work-entry hr, .work-entry .buttonbar {
     cursor: pointer;
     width: var(--line-width, 50%);              /* Controls how wide the line is horizontally, using the variable 'line width' and falling back to 50% if no width is set */
     height: 40px;             /* Your 40px thickness */
@@ -203,7 +203,7 @@
     transition: background-color 0.3s ease, width 0.3s ease;
 }
 
-.work-entry hr:hover{
+.work-entry hr:hover, .work-entry .buttonbar:hover{
     width: 70%;
     background-color: var(--gco-red);
 }
@@ -235,4 +235,17 @@ footer {
     padding: 16px;
     text-align: right;
     font-size: 14px;
+}
+
+[popover] {
+    /* border: none; */
+    border-width: 4px;
+    border-color: black;
+    border-radius: 12px;
+    max-width: 60%;
+
+    background: white;
+    /* this down her eis the order of the */
+    /* offset-x | offset-y | blur-radius | color */
+    box-shadow: -10px 10px 0 color-mix(in srgb, black 75%, transparent);
 }
