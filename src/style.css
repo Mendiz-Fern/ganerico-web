@@ -4,6 +4,10 @@
     --gco-dark-red: #962523;
     --gco-gray: #444444;
     --gco-light-gray: #A0A0A0;
+
+    --tec-blue: #0039A6;
+
+    --purdue-gold: #CFB991;
 }
 
 @font-face {
@@ -19,6 +23,11 @@
     50% {
     transform: translateY(-15px); /* Moves up 15 pixels */
     }
+}
+
+/* non-zero chance this breaks a LOT of shit. */
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 
@@ -39,8 +48,8 @@
     height: 100%; /* Full viewport height */
     width: 250px; /* Fixed width for the menu */
     position: fixed; /* Keeps the menu fixed on the screen */
-    top: 50;
-    left: 0;
+    top: 75px;
+    left: 0px;
     background-color: var(--gco-red);
     overflow-x: hidden; /* Prevents horizontal scroll */
     transition: transform 0.3s ease; /* Smooth transition for opening/closing */
@@ -145,9 +154,9 @@
     font-size: 20px;
     flex-direction: row; /* I used column last time, but this time I want an image inside of this so I'm doing row: one col for text and the next for image*/
     align-items: center;
-    padding-left: 20%; 
+    justify-content: center;
+    padding-left: 10%; 
     padding-right: 10%;
-    align-items: center;
 }
 
 .link-on-red {
@@ -208,6 +217,78 @@
     background-color: var(--gco-red);
 }
 
+.card-container{
+    width: 15%;
+    aspect-ratio: 5/7;
+
+    margin: 40px;
+    
+    perspective: 1000px;
+    transition: width 1s ease;
+}
+
+.card{
+    position: relative;
+
+    background-color: var(--gco-light-gray);
+    border-radius: 12px; 
+    
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform-style: preserve-3d; /* whatever that means */
+    transition: transform 1s;
+
+}
+
+.card-container:hover .card{
+    transform: rotateY(180deg);
+}
+
+.card-container:hover{
+    width: 20%;
+}
+
+.card .front, .card .back{
+    position: absolute;
+
+    border-radius: 12px;    
+
+    width: 100%;
+    height: 100%;   
+
+    backface-visibility: hidden; /* HOW DOES IT KNOW??????????? (ok I think it's the 'rotateY()' thing)*/
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card .back{
+    transform: rotateY(180deg);
+}
+
+.inner-border {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    
+    border-radius: 12px;
+    border: 3px solid  var(--border-color);
+
+    width: 90%;
+    height: 90%;
+    background-color: transparent;
+}
+
 /* THE STUFF DOWN HERE IS FOR HTML DEFAULTS */
 
 /* hopefully this bit can change the paragraph margins to not look like one is in America and the other is in Australia */
@@ -235,6 +316,12 @@ footer {
     padding: 16px;
     text-align: right;
     font-size: 14px;
+}
+
+.card .front img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 [popover] {
