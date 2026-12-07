@@ -309,11 +309,12 @@
     transition: fill 0.5s ease, transform 0.5s ease;
 }
 
-.country.highlight-english { fill: var(--gco-gray); }
-.country.highlight-spanish { fill: var(--gco-red); }
-.country.highlight-german { fill: var(--purdue-gold); }
-.country.highlight-french {fill: green;}
-.country.hightlight-gaelic {fill: var(--tec-blue);}
+.country.highlight-english { fill: greenyellow; }
+.country.highlight-spanish { fill: darkgreen; }
+.country.highlight-german { fill: goldenrod; }
+.country.highlight-french {fill: orangered;}
+.country.highlight-arabic {fill: pink;}
+.country.hightlight-gaelic {fill: var(--tec-blue);} /* this is so sad I cannot have gaelic :c */
 
 /* THE STUFF DOWN HERE IS FOR HTML DEFAULTS */
 
@@ -346,7 +347,7 @@ footer {
 
 svg {
     width: 100%;
-    max-width: 800px; /* I do not trust this */
+    /* max-width: 800px; /* I do not trust this */
     border-radius: 12px;
 
 }
