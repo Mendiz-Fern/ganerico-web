@@ -301,6 +301,19 @@
     background-color: transparent;
 }
 
+.code-block{
+    display: flex;
+    justify-content: left;
+    flex-direction: column;
+
+    border-radius: 12px;
+    background-color: var(--gco-gray);
+    color: white;
+    width: 60%;
+    padding: 10px;
+    margin: 10px;
+}
+
 .country {
     fill: var(--gco-light-gray);
     stroke: black;
@@ -350,6 +363,24 @@ svg {
     /* max-width: 800px; /* I do not trust this */
     border-radius: 12px;
 
+}
+
+#content h1 {
+    color: black;
+    font-weight: bolder;
+}
+
+#content h2 {
+    color: var(--gco-gray);
+}
+
+
+#content h3 {
+    color: var(--gco-light-gray);
+}
+
+#content h3 sup{
+    font-size: 0.7em;
 }
 
 .card .front img{

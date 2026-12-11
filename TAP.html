@@ -15,26 +15,115 @@
         GaneriCo
     </button>
 
-    <!-- 2. The Sidebar -->
-    <div id="sidebar" class="sidebar">
-        
-        <a href="index.html" class="sidebar-item">Home</a>
-        <a href="about.html" class="sidebar-item">About GaneriCo</a>
-        <a href="TAP.html" class="sidebar-item">Third Arm Project</a>
-        <a href="fernbot.html" class="sidebar-item">Fernbot 2.0</a>
-        <a href="big-gan.html" class="sidebar-item">Big-Gan Keyboard</a>
-        <a href="257.html" class="sidebar-item">257</a>
-        <a href="mika.html" class="sidebar-item">Mika</a>
+    <!-- 2. This sidebar works with the current JS (the old sidebar does too but it won't update over time, I have to change all the sidebars to this one) -->
+    <div id="sidebar-container">
     </div>
 
     <!-- 3. Main Content Area -->
-    <main id="content">
-        <img src="refimg/gco-logo.png" alt="GaneriCo Logo" width="35%">
-        <p style="font-size: 20px;"> For People. By People.</p>
-        <p>I - L I E D - ( A G A I N )</p>
-        <p style="padding-top: 30px;">You keep looking and it's going to keep being lies lmao.</p>
-        <p> This is the future home of the Third Arm Project page for Ganeri.co Be sure to check in later when I stop lying about shit! </p>
+    <main id="content" style="align-items: left;">
+        <div style="width: 60%; margin-top: 5%;">
+            <h1 style="margin-bottom: 2px; font-size: 4em;">PROSTHETICS</h1>
+            <h3 style="margin-top: 0px; margin-bottom: 0px; padding-left: 2%;">Made Simple,</h3>
+            <h3 style="margin-top: 0px; margin-bottom: 0px; padding-left: 2%;">Modular,</h3>
+            <h3 style="margin-top: 0px; margin-bottom: 0px; padding-left: 2%;">and More Open Source than ever <sup>[1]</sup> </h3>
+        </div>
+
+        <div style="width: 90%; margin-top: 10%; padding-right: 60%; font-size: 12px; color: var(--gco-light-gray)">
+            [1] This is the goal of the project, obviously I'm a single person making all this, further along the page there is a roadmap of what I want to have done by when,
+            please refer to that to see how far along these three main goals the project is.
+        </div>
+
+        <div style="margin: 15px; width: 80%;">
+            Summary for later: Prosthetics are expensive, open source options are difficult to find online (I, personally, haven't even been able to find files or instructions for the currently-available
+            options). Furthermore, open-source prosthetics that exist require that you have SOME of your arm still intact, which the TAP hopes to do away with. I feel it is important to note that 
+            I am not claiming the TAP is "better" than current open-source alternatives, compared to them, the TAP is expensive and moves clunkily, also the use of an EEG makes it unsightly (at
+            the moment), ofc the clunkiness of movement is mostly due to the fact that it's meant to be more simple, its price increase is due to the necessity of an EEG, which is lowk necessary
+            if the goal is for the prosthetic to be able to replace a fully lost limb, or to serve as an additional. 
+        </div>
+
+    
+        <div style="margin: 15px; width: 80%;">
+            The project originally started when I injured my wrist back in October of 2024, wishing I could use my hand without having to wait for it to heal, I realized that, as an engineer,
+            I had everything I needed to be able to build a working arm that I could use. I had previously seen <a href="https://youtu.be/pr2_LiyQ1_s?si=7biB3g-nzq-YxvgK">this video</a> of a
+            girl completing a difficult game using an EEG and mapping her brain waves to different commands in-game. I reasoned that since a videgame controller has at least 4 analog axes, a
+            directional pad, and at least 8 more buttons, that that would most likely be enough to control a full human arm (although I did ideate a system to control an arm using only 2 
+            digital inputs and 1 analog axis just in case I didn't end up having as many inputs as I wanted)
+        </div>
+
+        <div style="margin: 15px; width: 80%;">
+            Of course, as I worked through the process of designing an arm, including a shoulder and initially also a shoulderblade, I realized that my work could also help people, so I started
+            doing research on the cost of prosthetics, as well open-source prosthetics and other similar projects. What I found was that many mechanical prosthetics required the user to undergo
+            medical procedures, and/or have at least a good portion of their arm intact. Furthermore, even the cheapest commercial prosthetics went for at least 8,000 dollars (US). Open source 
+            options left something to be desired as well- although these were very well-research, expertly designed, and technically impressive, as I read through documentation, research papers,
+            and tried everything I could to find files, code, or building instructions, I came upon the realization that an average person would not be able to aquire one such prosthetic, and even 
+            if they did, it would only work if they still had their bicep intact (which, as I understand, is most of the people who would need a prosthetic, but there are still many who would need
+            a prosthetic without having any of their arm). I was also concerned at the sheer amount of small parts that were used in the open source options. If somebody were to need such an arm,
+            they wouldn't be able to build it themselves, as construction would most likely turn out to be a two-handed process. With this in mind, I set out to complete the arm in the following
+            stages:
+        </div>
+
+        <div style="margin: 15px; width: 80%;">
+            <ul>
+                <li>Digital Design for Proof of Concept of Joint motion</li>
+                <li>Digital Design for shoulder</li>
+                <li>Physical build for shoulder</li>
+                <li>App-controlled test for shoulder motion</li>
+                <li>Digital Design for elbow</li>
+                <li>Physical build for elbow</li>
+                <li>App-controlled test for elbow motion</li>
+                <li>Digital Design for wrist and forearm (tendons are stored here)</li>
+                <li>Physical build for wrist (tendons are stored here, wrist only has one axis for motion at the moment)</li>
+                <li>
+                    Prototype for hand
+                    <ul>
+                        <li>Prototyping for a single finger (includes digital design and physical build. completed 8 prototypes so far)</li>
+                        <li>Prototpying for thumb (there's been one prototype revision on the thumb, but more are required)</li>
+                        <li>Prototyping for central attachment piece (the piece that attaches to the wrist, where the fingers all "grow" from)</li>
+                    </ul>
+                </li>
+            </ul>
+        
+            <hr>
+            <!-- Prototype code: [Version].[Gearbox Revision][Shoulder Rotator Top Revision][Shoulder Top Revision][Ante-arm Revision (includes elbow)][forearm revision][hand revision]-->
+            <div style="width: 100%; display: flex; justify-content: center; color: var(--gco-red)">I am at this point. PROTOTYPE 0-030102020109 unsuccessful. Next- PROTOTYPE 0-030102020210</div>
+            <hr>
+
+            <ul>
+                <li>App-controlled test for Wrist and Hand</li>
+                <li>EEG-controlled test for whole arm</li>
+            </ul>
+
+            <hr>
+            <div style="width: 100%; display: flex; justify-content: center; color: var(--gco-light-gray)">FIRST PROTOTYPE COMPLETE</div>
+            <hr>
+
+            <ul>
+                <li>Update the <a href="/TAP/issues.html">issues</a> list </li>
+                <li>Make building instructions PDF</li>
+                <li>Post first prototype files to a github repository</li>
+                <li>Get started on second prototype</li>
+                <li>
+                    Main Goals to achieve with Second prototype (this list will be updated as larger issues are found with Prototype #1):
+                    <ul>
+                        <li>Add Build braces so that the arm can be built with only one hand</li>
+                        <li>Add a second axis of motion to the wrist</li>
+                        <li>Replace the servos throughout the arm with potentially better motors (if there aren't any higher-torque ones, consider gearboxes or pulleys but be careful becuase that means small parts)</li>
+                    </ul>
+                </li>
+
+            </ul>
+
+        </div>
+
     </main>
+
+    <footer>
+        <p style="text-align: right; padding: 0;">&copy; 2026 GaneriCo. All rights reserved.</p>
+        <nav>
+        <a href="../privacy.html" class="link-on-red">Privacy Policy</a>
+        <a href="../contact.html"  class="link-on-red">Contact</a>
+        </nav>
+    </footer>
 
     <script src="src/script.js"></script>
 </body>

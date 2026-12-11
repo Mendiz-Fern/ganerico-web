@@ -1,21 +1,36 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Get the necessary elements
     const menuButton = document.getElementById('menu-button');
-    const sidebar = document.getElementById('sidebar');
     const content = document.getElementById('content');
     const timed_greeting = document.getElementById('timed-greeting');
+    const sidebarContainer = document.getElementById('sidebar-container');
+
    //  const xbutton = document.getElementById('x-button');
-   const countries = document.querySelectorAll('.country');
-   const titleEl = document.getElementById('country-title');
-   const descEl = document.getElementById('country-desc');
+    const countries = document.querySelectorAll('.country');
+    const titleEl = document.getElementById('country-title');
+    const descEl = document.getElementById('country-desc');
 
     const hour = new Date().getHours();
 
+    if(sidebarContainer){
+        fetch('/sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                sidebarContainer.innerHTML = html;
+            })
+            .catch(err => console.error('Sidebar not loaded:', err));
+    }
+
+    
     // Function to toggle the sidebar
     menuButton.addEventListener('click', () => {
+        const sidebar = document.getElementById('sidebar');
         // Toggles the 'active' class on the sidebar
-        sidebar.classList.toggle('active');
-        content.classList.toggle('shifted');
+        if(sidebar){
+            console.log('sidebar toggled');
+            sidebar.classList.toggle('active');
+            content.classList.toggle('shifted');
+        }
         // Optional: If you want the main content to shift slightly when the menu opens/closes, 
         // you can use the CSS transitions defined above, but for simplicity, 
         // we rely on the CSS margin-left property for the main content shift.
@@ -316,5 +331,5 @@ document.addEventListener('DOMContentLoaded', () => {
         titleEl.textContent = name;
         descEl.textContent = countryDetails[name] || `Primary Language Group: ${lang.charAt(0).toUpperCase() + lang.slice(1)}`;
     });
-    });
+});
 
